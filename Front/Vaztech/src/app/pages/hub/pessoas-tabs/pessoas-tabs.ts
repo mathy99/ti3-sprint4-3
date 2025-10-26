@@ -5,8 +5,6 @@ import { ButtonModule } from 'primeng/button';
 import { FormsModule, NgForm } from '@angular/forms';
 import { DialogModule } from 'primeng/dialog';
 import { InputTextModule } from 'primeng/inputtext';
-import { Textarea } from 'primeng/textarea';
-import { Select } from 'primeng/select';
 import { PaginatorModule, PaginatorState } from 'primeng/paginator';
 import { ToolbarModule } from 'primeng/toolbar';
 import { ToastModule } from 'primeng/toast';
@@ -14,13 +12,10 @@ import { MessageService } from 'primeng/api';
 import { IconFieldModule } from 'primeng/iconfield';
 import { InputIconModule } from 'primeng/inputicon';
 import { InputMaskModule } from 'primeng/inputmask';
+import { CpfCnpjMaskDirective } from '../../../directives/cpf-cnpj-mask.directive';
 import { PessoaService } from '../../../services/pessoa.service';
 import { AlterarPessoaBody, CadastrarPessoaBody, PessoaResponse } from '../../../models/pessoa.model';
 
-interface FuncaoOption {
-  label: string;
-  value: string;
-}
 
 @Component({
   selector: 'app-pessoas-tabs',
@@ -32,14 +27,13 @@ interface FuncaoOption {
     FormsModule,
     DialogModule,
     InputTextModule,
-    Textarea,
-    Select,
     PaginatorModule,
     ToolbarModule,
     ToastModule,
     IconFieldModule,
     InputIconModule,
     InputMaskModule,
+    CpfCnpjMaskDirective,
   ],
   templateUrl: './pessoas-tabs.html',
   providers: [MessageService],
@@ -55,11 +49,6 @@ export class PessoasTabsComponent {
   modalFormularioAberto: boolean = false;
   editandoPessoa: PessoaResponse | undefined;
 
-  funcaoOptions: FuncaoOption[] = [
-    { label: 'Cliente', value: 'Cliente' },
-    { label: 'Fornecedor', value: 'Fornecedor' },
-    { label: 'Funcionário', value: 'Funcionario' },
-  ];
 
   paginaAtual: number = 0;
   itensPorPagina: number = 6;
@@ -96,7 +85,7 @@ export class PessoasTabsComponent {
       this.pessoasFiltradas = this.pessoas.filter(
         (p) =>
           p.nome.toLowerCase().includes(termo) ||
-          (p.funcao && p.funcao.toLowerCase().includes(termo)) ||
+          (p.origem && p.origem.toLowerCase().includes(termo)) ||
           p.cpfCnpj.includes(termo)
       );
     }
@@ -136,13 +125,12 @@ export class PessoasTabsComponent {
     if (form.invalid) return;
 
     if (!this.editandoPessoa) {
+      const cpfCnpjLimpo = form.value.cpfCnpj.replace(/\D/g, '');
       const novaPessoa: CadastrarPessoaBody = {
         nome: form.value.nome,
-        cpfCnpj: form.value.cpfCnpj,
+        cpfCnpj: cpfCnpjLimpo,
         dataNascimento: form.value.dataNascimento || null,
         origem: form.value.origem || null,
-        funcao: form.value.funcao || null,
-        observacao: form.value.observacao || null,
       };
 
       this.pessoaService.cadastrarPessoa(novaPessoa).subscribe({
@@ -164,14 +152,13 @@ export class PessoasTabsComponent {
         },
       });
     } else {
+      const cpfCnpjLimpo = form.value.cpfCnpj.replace(/\D/g, '');
       const pessoaAtualizada: AlterarPessoaBody = {
         id: this.editandoPessoa.id,
         nome: form.value.nome,
-        cpfCnpj: form.value.cpfCnpj,
+        cpfCnpj: cpfCnpjLimpo,
         dataNascimento: form.value.dataNascimento || null,
         origem: form.value.origem || null,
-        funcao: form.value.funcao || null,
-        observacao: form.value.observacao || null,
       };
 
       this.pessoaService.editarPessoa(pessoaAtualizada).subscribe({

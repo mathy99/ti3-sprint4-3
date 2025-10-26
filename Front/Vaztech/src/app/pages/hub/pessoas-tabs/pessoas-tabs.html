@@ -44,13 +44,15 @@
             </section>
           </ng-template>
           <ng-template #subtitle>
-            <span class="text-sm text-gray-600">{{ pessoa.funcao || 'Sem função' }}</span>
+            <span class="text-sm text-gray-600">{{ pessoa.origem || 'Sem origem definida' }}</span>
           </ng-template>
           <div class="space-y-2">
             <p><strong>CPF/CNPJ:</strong> {{ pessoa.cpfCnpj }}</p>
-            <p class="text-sm text-gray-700">
-              {{ pessoa.observacao || 'Sem observações' }}
-            </p>
+            @if (pessoa.dataNascimento) {
+              <p class="text-sm text-gray-700">
+                <strong>Data de Nascimento:</strong> {{ pessoa.dataNascimento | date: 'dd/MM/yyyy' }}
+              </p>
+            }
           </div>
         </p-card>
       }
@@ -108,35 +110,23 @@
           name="cpfCnpj"
           id="cpfCnpj"
           type="text"
-          placeholder="CPF ou CNPJ..."
+          placeholder="000.000.000-00 ou 00.000.000/0001-00"
           pInputText
+          appCpfCnpjMask
+          maxlength="18"
         />
       </div>
 
       <div class="flex flex-col space-y-2">
-        <label for="funcao" class="font-semibold">Função</label>
-        <p-select
-          [ngModel]="editandoPessoa?.funcao"
-          [options]="funcaoOptions"
-          name="funcao"
-          id="funcao"
-          placeholder="Selecione uma função"
-          [showClear]="true"
-          styleClass="w-full"
-        ></p-select>
-      </div>
-
-      <div class="flex flex-col space-y-2">
-        <label for="observacao" class="font-semibold">Observação</label>
-        <textarea
-          [ngModel]="editandoPessoa?.observacao"
-          name="observacao"
-          id="observacao"
-          rows="4"
-          placeholder="Observações sobre a pessoa..."
-          pInputTextarea
-          class="w-full"
-        ></textarea>
+        <label for="origem" class="font-semibold">Origem</label>
+        <input
+          [ngModel]="editandoPessoa?.origem"
+          name="origem"
+          id="origem"
+          type="text"
+          placeholder="Origem da pessoa..."
+          pInputText
+        />
       </div>
 
       <div class="flex justify-end gap-2 pt-4">
