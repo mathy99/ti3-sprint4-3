@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/hub/hub.css"],
+  "sourcesContent": [".appMenu {\r\n  --p-menu-item-focus-color: var(--p-primary-color);\r\n  --p-menu-item-icon-focus-color: var(--p-primary-color);\r\n}\r\n"],
+  "mappings": ";AAAA,CAAC;AACC,6BAA2B,IAAI;AAC/B,kCAAgC,IAAI;AACtC;",
+  "names": []
+}

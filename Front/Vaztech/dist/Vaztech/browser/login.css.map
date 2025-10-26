@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/pages/login/login.css"],
+  "sourcesContent": [".botao {\r\n  --p-button-padding-x: 3rem;\r\n}\r\n"],
+  "mappings": ";AAAA,CAAC;AACC,wBAAsB;AACxB;",
+  "names": []
+}
